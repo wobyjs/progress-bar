@@ -29,6 +29,28 @@
 <body>
   <noscript>You need to enable JavaScript to run this app.</noscript>
   <div id="root"></div>
+
+  <!-- Sample progress-bar examples -->
+  <div style="padding: 20px; font-family: Arial, sans-serif;">
+    <h1>Progress Bar Examples</h1>
+
+    <h2>Default Progress Bar</h2>
+    <progress-bar completed="50"></progress-bar>
+
+    <h2>Custom Colored Progress Bar</h2>
+    <progress-bar completed="75" bg-color="#4caf50" base-bg-color="#e0e0e0" height="30px" border-radius="15px"
+      custom-label-styles="color:red">
+    </progress-bar>
+
+    <h2>Progress Bar with Label Outside</h2>
+    <progress-bar completed="30" label-alignment="outside" label-color="#333" height="25px">
+    </progress-bar>
+
+    <h2>Animated Progress Bar</h2>
+    <progress-bar completed="90" animate-on-render="true" transition-duration="2s" height="20px">
+    </progress-bar>
+  </div>
+
   <!--
       This HTML file is a template.
       If you open it directly in the browser, you will see an empty page.
