@@ -1,78 +1,78 @@
 /// <reference types="Woby/dist/types/jsx/types" />
 
 import { $, $$, useEffect, useMemo, CSSProperties, ObservableMaybe, type JSX } from 'woby'
-import { customElement, defaults, ElementAttributes } from 'woby'
-import { HtmlBoolean, HtmlColor, HtmlLength, HtmlNumber } from 'woby'
+import { customElement, defaults, ElementAttributes, HtmlBoolean, HtmlColor, HtmlLength, HtmlNumber, HtmlStyle } from 'woby'
 import './input.css'
-import { HtmlStyle } from '../../soby/dist'
 
-export interface ProgressBarProps {
-    bgColor?: ObservableMaybe<string>
-    completed?: ObservableMaybe<string | number>
-    baseBgColor?: ObservableMaybe<string>
-    height?: ObservableMaybe<string>
-    width?: ObservableMaybe<string>
-    margin?: ObservableMaybe<string>
-    padding?: ObservableMaybe<string>
-    borderRadius?: ObservableMaybe<string>
-    labelAlignment?: ObservableMaybe<'left' | 'center' | 'right' | 'outside'>
-    labelColor?: ObservableMaybe<string>
-    labelSize?: ObservableMaybe<string>
-    isLabelVisible?: ObservableMaybe<boolean>
-    customLabelStyles?: ObservableMaybe<CSSProperties>
-    transitionDuration?: ObservableMaybe<string>
-    transitionTimingFunction?: ObservableMaybe<string>
-    className?: ObservableMaybe<string>
-    dir?: ObservableMaybe<'rtl' | 'ltr' | 'auto'>
-    ariaValuemin?: ObservableMaybe<number>
-    ariaValuemax?: ObservableMaybe<number>
-    ariaValuetext?: ObservableMaybe<string>
-    maxCompleted?: ObservableMaybe<number>
-    customLabel?: ObservableMaybe<string>
-    animateOnRender?: ObservableMaybe<boolean>
-    barContainerClassName?: ObservableMaybe<string>
-    completedClassName?: ObservableMaybe<string>
-    labelClassName?: ObservableMaybe<string>
-    initCompletedOnAnimation?: ObservableMaybe<string | number>
-}
+// export interface ProgressBarProps {
+//     bgColor?: ObservableMaybe<string>
+//     completed?: ObservableMaybe<string | number>
+//     baseBgColor?: ObservableMaybe<string>
+//     height?: ObservableMaybe<string>
+//     width?: ObservableMaybe<string>
+//     margin?: ObservableMaybe<string>
+//     padding?: ObservableMaybe<string>
+//     borderRadius?: ObservableMaybe<string>
+//     labelAlignment?: ObservableMaybe<'left' | 'center' | 'right' | 'outside'>
+//     labelColor?: ObservableMaybe<string>
+//     labelSize?: ObservableMaybe<string>
+//     isLabelVisible?: ObservableMaybe<boolean>
+//     customLabelStyles?: ObservableMaybe<CSSProperties>
+//     transitionDuration?: ObservableMaybe<string>
+//     transitionTimingFunction?: ObservableMaybe<string>
+//     className?: ObservableMaybe<string>
+//     dir?: ObservableMaybe<'rtl' | 'ltr' | 'auto'>
+//     ariaValuemin?: ObservableMaybe<number>
+//     ariaValuemax?: ObservableMaybe<number>
+//     ariaValuetext?: ObservableMaybe<string>
+//     maxCompleted?: ObservableMaybe<number>
+//     customLabel?: ObservableMaybe<string>
+//     animateOnRender?: ObservableMaybe<boolean>
+//     barContainerClassName?: ObservableMaybe<string>
+//     completedClassName?: ObservableMaybe<string>
+//     labelClassName?: ObservableMaybe<string>
+//     initCompletedOnAnimation?: ObservableMaybe<string | number>
+// }
 
 // Define default props function for custom element
 function def() {
     return {
-        bgColor: $('#6a1b9a', HtmlColor),
-        completed: $(0, HtmlNumber),
-        baseBgColor: $('#e0e0de', HtmlColor),
-        height: $('20px', HtmlLength),
-        width: $('100%', HtmlLength),
-        margin: $('', HtmlLength),
-        padding: $('', HtmlLength),
-        borderRadius: $('50px', HtmlLength),
-        labelAlignment: $('right'),
-        labelColor: $('#fff', HtmlColor),
-        labelSize: $('15px', HtmlLength),
-        isLabelVisible: $(true, HtmlBoolean),
-        customLabelStyles: $({}, HtmlStyle),
-        transitionDuration: $('1s'),
-        transitionTimingFunction: $('ease-in-out'),
-        class: $(''),
-        dir: $('ltr' as 'rtl' | 'ltr' | 'auto'),
-        ariaValuemin: $(0, HtmlNumber),
-        ariaValuemax: $(100, HtmlNumber),
-        ariaValuetext: $(null as string | null),
-        maxCompleted: $(100, HtmlNumber),
-        customLabel: $(''),
-        animateOnRender: $(false, HtmlBoolean),
-        barContainerClass: $(''),
-        completedClass: $(''),
-        labelClass: $(''),
-        initCompletedOnAnimation: $(0, HtmlNumber),
+        bgColor: $('#6a1b9a', HtmlColor) as ObservableMaybe<string> | undefined,
+        completed: $(0, HtmlNumber) as ObservableMaybe<number> | undefined,
+        baseBgColor: $('#e0e0de', HtmlColor) as ObservableMaybe<string> | undefined,
+        height: $('20px', HtmlLength) as ObservableMaybe<string> | undefined,
+        width: $('100%', HtmlLength) as ObservableMaybe<string> | undefined,
+        margin: $('', HtmlLength) as ObservableMaybe<string> | undefined,
+        padding: $('', HtmlLength) as ObservableMaybe<string> | undefined,
+        borderRadius: $('50px', HtmlLength) as ObservableMaybe<string> | undefined,
+        labelAlignment: $('right') as ObservableMaybe<string> | undefined,
+        labelColor: $('#fff', HtmlColor) as ObservableMaybe<string> | undefined,
+        labelSize: $('15px', HtmlLength) as ObservableMaybe<string> | undefined,
+        isLabelVisible: $(true, HtmlBoolean) as ObservableMaybe<boolean> | undefined,
+        customLabelStyles: $({}, HtmlStyle) as ObservableMaybe<JSX.Style> | undefined,
+        transitionDuration: $('1s') as ObservableMaybe<string> | undefined,
+        transitionTimingFunction: $('ease-in-out') as ObservableMaybe<string> | undefined,
+        class: $('') as ObservableMaybe<string> | undefined,
+        dir: $('ltr' as 'rtl' | 'ltr' | 'auto') as ObservableMaybe<string> | undefined,
+        ariaValuemin: $(0, HtmlNumber) as ObservableMaybe<number> | undefined,
+        ariaValuemax: $(100, HtmlNumber) as ObservableMaybe<number> | undefined,
+        ariaValuetext: $(null as string | null) as ObservableMaybe<string> | undefined,
+        maxCompleted: $(100, HtmlNumber) as ObservableMaybe<number> | undefined,
+        customLabel: $('') as ObservableMaybe<string> | undefined,
+        animateOnRender: $(false, HtmlBoolean) as ObservableMaybe<boolean> | undefined,
+        barContainerClass: $('') as ObservableMaybe<string> | undefined,
+        completedClass: $('') as ObservableMaybe<string> | undefined,
+        labelClass: $('') as ObservableMaybe<string> | undefined,
+        initCompletedOnAnimation: $(0, HtmlNumber) as ObservableMaybe<number> | undefined,
     }
 }
+
+export type ProgressBarProps = ReturnType<typeof def>
 
 // Keep the existing is function
 const is = (v: ObservableMaybe<boolean | string | undefined>) => HtmlLength.fromHtml($$(v) as any)
 
-export const ProgressBar = defaults(def, (props: ReturnType<typeof def>): JSX.Element => {
+export const ProgressBar = defaults(def, (props): JSX.Element => {
     // Extract props with defaults
     const {
         bgColor,
@@ -160,7 +160,6 @@ export const ProgressBar = defaults(def, (props: ReturnType<typeof def>): JSX.El
         justifyContent: () => $$(labelAlignment) !== 'outside' && $$(alignment) ? $$(alignment) : 'normal',
     }
 
-    useEffect(() => { console.log('labelSize', $$(labelSize)) })
     const labelStyles = useMemo(() => ({
         padding: $$(labelAlignment) === 'outside' ? '0 0 0 5px' : '5px',
         color: labelColor,
@@ -204,12 +203,14 @@ export const ProgressBar = defaults(def, (props: ReturnType<typeof def>): JSX.El
                 )}
             </div>
         </div>
-        {() => $$(labelAlignment) === 'outside' && (
-            <span style={labelStyles} class={labelClass}>
-                {labelStr}
-            </span>
-        )}
-    </div>
+        {
+            () => $$(labelAlignment) === 'outside' && (
+                <span style={labelStyles} class={labelClass}>
+                    {labelStr}
+                </span>
+            )
+        }
+    </div >
 })
 
 // Register as a custom element
