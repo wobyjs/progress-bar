@@ -1,6 +1,6 @@
 {
     "name": "@woby/progress-bar",
-    "version": "5.0.12",
+    "version": "5.0.17",
     "publishConfig": {
         "access": "public"
     },
@@ -13,8 +13,7 @@
         "example": "example"
     },
     "scripts": {
-        "git": " git-changelog -a -o CHANGELOG.md && git-commit-m",
-        "bump": "pnpm version patch",
+        "bump": "pnpm version patch --no-git-tag-version",
         "push": "git push && git push --tags",
         "npmjs": "pnpm publish --access public",
         "commit": "pnpm git && pnpm bump && pnpm push",
@@ -22,7 +21,7 @@
         "declaration": "tsc --build --force --declaration --emitDeclarationOnly --declarationMap  --verbose",
         "declaration:watch": "tsc --build --force --declaration --emitDeclarationOnly --declarationMap  --verbose --watch",
         "watch": "run-p build:watch",
-        "build": "run-s build:vite declaration",
+        "build": "run-s build:vite declaration bump",
         "build:web": "vite build --config=vite.config.web.mts --force --mode production",
         "web": "vite preview --config=vite.config.web.mts --host",
         "dev:only": "vite --config=vite.config.web.mts --force --mode dev --host",
@@ -48,18 +47,21 @@
     },
     "homepage": "://wobyjs.github.io/progress-barhttps/",
     "peerDependencies": {
-        "woby": "workspace:../woby",
-        "@woby/styled": "workspace:../styled"
+        "@woby/styled": "workspace:../styled",
+        "woby": "workspace:../woby"
     },
     "devDependencies": {
-        "tailwindcss": "^4.0.17",
-        "@tailwindcss/vite": "^4.0.6",
-        "vite": "6.1.0"
+        "@tailwindcss/vite": "^4.3.0",
+        "tailwindcss": "^4.3.0",
+        "vite": "8.0.14"
     },
     "files": [
         "dist"
     ],
     "dependencies": {
-        "typescript": "5.7.3"
+        "@tailwindcss/postcss": "^4.3.0",
+        "autoprefixer": "^10.5.0",
+        "postcss": "^8.5.15",
+        "typescript": "6.0.3"
     }
 }

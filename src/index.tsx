@@ -70,7 +70,7 @@ function def() {
 export type ProgressBarProps = ReturnType<typeof def>
 
 // Keep the existing is function
-const is = (v: ObservableMaybe<boolean | string | undefined>) => HtmlLength.fromHtml($$(v) as any)
+const is = (v: ObservableMaybe<boolean | string | undefined>) => HtmlLength.fromHtml($$(v) as any) ?? ''
 
 export const ProgressBar = defaults(def, (props): JSX.Element => {
     // Extract props with defaults
@@ -128,7 +128,7 @@ export const ProgressBar = defaults(def, (props): JSX.Element => {
     const getFillerWidth = (maxCompletedValue: typeof maxCompleted, completedValue: typeof completed) => {
         return useMemo(() => {
             if ($$(maxCompletedValue)) {
-                const ratio = Number($$(completedValue) ?? 0) / $$(maxCompletedValue)
+                const ratio = Number($$(completedValue) ?? 0) / ($$(maxCompletedValue) ?? 100)
                 return ratio > 1 ? '100%' : `${ratio * 100}%`
             }
             return initCompletedOnAnimationStr()

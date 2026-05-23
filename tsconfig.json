@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "ignoreDeprecations": "6.0",
     "rootDir": "src",
     "outDir": "dist",
     "module": "esnext",
@@ -19,6 +20,7 @@
     "declarationDir": "./dist/types",
     "moduleResolution": "node",
     "forceConsistentCasingInFileNames": true,
+    "strictNullChecks": false,
     // "noImplicitReturns": true,
     // "noImplicitThis": true,
     // "noImplicitAny": true,
